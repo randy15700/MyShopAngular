@@ -1,0 +1,101 @@
+<section>
+            <h2 id="products">Nos Produits</h2>
+            <div class="product-container">
+                @for (p of products; track $index) {
+                <app-product-card [obj]="p"></app-product-card>
+            }
+                <!-- <article class="product-important">
+                    <span class="badge">promo</span>
+                    <h3>Médaillon d' Ogma</h3>
+                    <p>Ce produit est <span>fortement recommandé</span> par nos clients</p>
+                    <img src="assets/images/medaillon-ogma.jpg" alt="médaillon d'ogma">
+                    <p id="descriptionP1">Médaillon magique de notre souverain, rain rain!</p>
+                    <p class="price">prix 26 e </p>
+                    <button type="button">acheter</button>
+                </article>
+
+                <article class="product-important">
+                    <h3>Bavoir</h3>
+                    <img src="assets/images/bavoir-couillère.webp" alt="Bavoir couillère">
+                    <p>Votre enfant a failli s' étouffer avec un os de caille et a gerbé partout, on a ce qu' il lui
+                        faut!
+                    </p>
+                    <p class="price">prix 10 e </p>
+                    <button type="button">acheter</button>
+                </article>
+
+                <article class="product-important">
+                    <h3>Graal</h3>
+                    <img src="assets/images/graal.webp" alt="graal">
+                    <p>Non, le graal n' est ni un bocal à anchois, ni une pierre incandescante, mais bien un verre à
+                        bière.
+                    </p>
+                    <h4><p class="price">prix 55 e </p></h4>
+                    <button type="button">acheter</button>
+                </article> -->
+            </div>
+            <!-- <div class="table-container">
+                <table>
+                     <caption>Liste des produits</caption>
+
+                    <thead>
+                        <tr>
+                            <th>Catégories</th>
+                            <th>Produit</th>
+                            <th>Image</th>
+                            <th>Description</th>
+                            <th>Prix</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="2">Hommes</td>
+                            <td>médaillon d' Ogma</td>
+                            <td>
+                                <img src="/assets/images/medaillon-ogma.jpg" alt="médaillon d'ogma"
+                                    style="width: 100px;">
+                            </td>
+                            <td>Médaillon magique de notre souverain, rain rain!</td>
+                            <td>20 e </td>
+                            <td>
+                                <button type="button">acheter</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Graal</td>
+                            <td><img src="assets/images/graal.webp" alt="graal" style="width: 100px;"></td>
+                            <td>Non, le graal n' est ni un bocal à anchois, ni une pierre incandescante, mais bien un
+                                verre
+                                à
+                                bière.</td>
+                            <td>15 e </td>
+                            <td>
+                                <button type="button">acheter</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Enfants</td>
+                            <td>Bavoir</td>
+                            <td><img src="assets/images/bavoir-couillère.webp" alt="Bavoir couillère"
+                                    style="width: 100px;">
+                            </td>
+                            <td>Votre enfant a failli s' étouffer avec un os de caille et a gerbé partout, on a ce qu'
+                                il
+                                lui faut! </td>
+                            <td>10 e </td>
+                            <td>
+                                <button type="button">acheter</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>promotion</td>
+                            <td colspan="5">-20% sur tous les accessoires</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div> -->
+        </section>
