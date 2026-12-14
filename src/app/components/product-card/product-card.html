@@ -1,9 +1,10 @@
 <article class="product-important">
     <span class="badge">promo</span>
-    <h3>{{obj.name}}</h3>
+    <i class="fa-solid fa-trash" (click)="delete(obj._id)"></i>
+    <h3>{{obj.name | titlecase}}</h3>
     <p>Ce produit est <span>fortement recommandé</span> par nos clients</p>
-    <img [src]="obj.imgURL" alt="médaillon d'ogma">
+    <img [src]="obj.imgURL" [alt]="obj.name">
     <p id="descriptionP1">{{obj.description}}</p>
-    <p class="price">{{obj.price}}</p>
-    <button type="button">acheter</button>
+    <p class="price">{{obj.price | currency : 'EUR'}}</p>
+    <button type="button" (click)="display(obj._id)">voir détails</button>
 </article>

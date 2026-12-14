@@ -9,6 +9,7 @@ import { Signup } from './components/sign-up/sign-up';
 import { AddProducts } from './components/add-products/add-products';
 import { Admin } from './components/admin/admin';
 import { DetailProducts } from './components/detail-products/detail-products';
+import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
     {path: "", component:Home},
@@ -19,9 +20,9 @@ export const routes: Routes = [
     {path: "contact", component:Contact},
     {path: "sign-in", component:SignIn},
     {path: "sign-up", component:Signup},
-    {path: "add-products", component:AddProducts},
-    {path: "admin", component:Admin},
-    {path: "detail-products", component:DetailProducts},
-    {path: "edit-products", component:AddProducts},
+    {path: "add-products", component:AddProducts, canActivate:[authGuard]},
+    {path: "admin", component:Admin, canActivate:[authGuard]},
+    {path: "detail-products/:id", component:DetailProducts},
+    {path: "edit-products/:id", component:AddProducts, canActivate:[authGuard]},
 
 ];

@@ -11,10 +11,11 @@
         </div>
         <div class="carousel-inner">
             <div class="carousel-item active">
-                <img src="/assets/images/medaillon-ogma.jpg" class="d-block w-40" alt="...">
+                <img [src]="product.imgURL" class="d-block w-40" alt="...">
                 <div class="carousel-caption d-none d-md-block">
-                    <h5>First slide label</h5>
-                    <p>Some representative placeholder content for the first slide.</p>
+                    <h5>{{product.name}}</h5>
+                    <p>{{product.description}}</p>
+                    <p>{{product.price}}</p>
                 </div>
             </div>
             <div class="carousel-item">
@@ -44,54 +45,11 @@
         </button>
     </div>
     <form action="" class="btn-addToCart">
-        <button type="submit">Ajouter au panier</button>
+        <button type="button" (click)="addToCart(product)">Ajouter au panier</button>
     </form>
 
     <!-- Section Avis clients -->
 
-    <section>
-        <div class="container mt-5">
-
-            <h3>Avis de nos clients</h3>
-
-            <p>Découvrez les retours de nos clients sur ce produit.</p>
-
-            <div class="row">
-
-                <!-- Avis 1 -->
-                 @for (elt of avisTab; track elt.id) {
-                <app-avis-card [obj]="elt"></app-avis-card>
-                }
-                <!-- Avis 2 -->
-                <div class="col-md-4 mb-3">
-                    <div class="card p-3">
-                        <h5>Marion</h5>
-                        <p class="text-warning">★★★★☆</p>
-                        <p>
-                            Belle chemise, livraison rapide.
-                            Je suis satisfaite.
-                        </p>
-                        <small class="text-muted">
-                            Publié le 22/11/2026
-                        </small>
-                    </div>
-                </div>
-
-                <!-- Avis 3 -->
-                <div class="col-md-4 mb-3">
-                    <div class="card p-3">
-                        <h5>Rhiannone</h5>
-                        <p class="text-warning">★★★☆☆</p>
-                        <p>
-                            Produit conforme à la description.
-                        </p>
-                        <small class="text-muted">
-                            Publié le 25/11/2026
-                        </small>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <app-reviews></app-reviews>
 
 </main>

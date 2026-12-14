@@ -1,11 +1,14 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal, } from '@angular/core';
 import { Router } from '@angular/router';
+import { ProductService } from '../../services/product-service';
+import { Product } from '../../interface/product';
 
 @Component({
   imports: [],
   selector: 'app-products-table',
   styleUrl: './products-table.css',
   templateUrl: './products-table.html',
+  changeDetection: ChangeDetectionStrategy.Default
 })
 export class ProductsTable {
 
@@ -13,27 +16,33 @@ export class ProductsTable {
 
   // constructor(private router:Router){}    (ancienne methode)
   private router = inject(Router);
+  private productService = inject(ProductService)
 
   isConnected:boolean =true
+ 
+  productsTab = signal<Product[]>([]);
 
-  productsTab:any[]=[
-    {
-      _id:1, name: "Produit 1", description: " Description du produit 1", price: 10
+  ngOnInit(){
+    // this.productsTab =JSON.parse(localStorage.getItem('productsList') || '[]');
+    this.loadProducts()
+  }
 
-    },
-    {
-      _id:2, name: "Produit 2", description: " Description du produit 2", price: 20
-
-    },
-    {
-      _id:3, name: "Produit 3", description: " Description du produit 3", price: 30
-
-    },
-    {
-      _id:4, name: "Produit 4", description: " Description du produit 4", price: 40
-
-    },
-  ]
+  loadProducts(){
+    this.productService.getAllProducts().subscribe({
+      next: (res:any) =>{
+        console.log("reponse :", res);
+        
+        this.productsTab.set(res) ;
+        console.log(this.productsTab);
+      },
+      error : (err) => {
+        console.log(err);
+        alert("erreur");
+      }
+    })
+    
+    
+  }
 
   getPriceStyle(Price:number){
     if (Price<= 10) {
@@ -47,15 +56,25 @@ export class ProductsTable {
 
   display(id:any){
 
-    this.router.navigate(["/detail-products"])
+    this.router.navigate(["/detail-products", id])
   }
 
   goToEdit(id:any){
-        this.router.navigate(["/edit-products"])
+        this.router.navigate(["/edit-products", id])
     
   }
 
-  deleteProduct(id:any){
-    
+  deleteProduct(id:string){
+    this.productService.deleteProduct(id).subscribe({
+       next: (res:any) =>{
+        
+        this.loadProducts();
+        alert("succès suppression produit");
+      },
+      error : (err) => {
+        console.log(err);
+        alert("erreur suppression produit");
+      }
+    })
   }
 }

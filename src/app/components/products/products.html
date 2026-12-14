@@ -1,8 +1,19 @@
 <section>
-            <h2 id="products">Nos Produits</h2>
+            <h2 id="products">{{'nos produits'| titlecase}}</h2>
+            <!-- <h2 id="products">{{'nos produits'| uppercase}}</h2> -->
+            <!-- <h2 id="products">{{'nos produits'| lowercase}}</h2> -->
+            <h2 id="products">{{'nos produits'| transform}}</h2>
+            <h2 id="products">{{'nos produits'| reverse}}</h2>
+
+
+
+            <h3>{{actualDate | date: 'dd/MM/yyy hh:mm'}}</h3>
+            <h3>{{actualDate | date: 'shortDate'}}</h3>
+
             <div class="product-container">
+
                 @for (p of products; track $index) {
-                <app-product-card [obj]="p"></app-product-card>
+                <app-product-card [obj]="p" (deleteProd)="onDeleteProduct($event)"></app-product-card>
             }
                 <!-- <article class="product-important">
                     <span class="badge">promo</span>

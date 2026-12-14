@@ -1,0 +1,44 @@
+<section>
+        <div class="container mt-5">
+
+            <h3>Avis de nos clients</h3>
+
+            <p>Découvrez les retours de nos clients sur ce produit.</p>
+
+            <div class="row">
+
+                <!-- Avis 1 -->
+                 @for (elt of avisTab; track elt._id) {
+                <app-avis-card [obj]="elt" (deleteReviewCard)="onDeleteReview($event)"></app-avis-card>
+                }
+                <!-- Avis 2 -->
+                <div class="col-md-4 mb-3">
+                    <div class="card p-3">
+                        <h5>Marion</h5>
+                        <p class="text-warning">★★★★☆</p>
+                        <p>
+                            Belle chemise, livraison rapide.
+                            Je suis satisfaite.
+                        </p>
+                        <small class="text-muted">
+                            Publié le 22/11/2026
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Avis 3 -->
+                <div class="col-md-4 mb-3">
+                    <div class="card p-3">
+                        <h5>Rhiannone</h5>
+                        <p class="text-warning">★★★☆☆</p>
+                        <p>
+                            Produit conforme à la description.
+                        </p>
+                        <small class="text-muted">
+                            Publié le 25/11/2026
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>

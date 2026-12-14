@@ -1,7 +1,7 @@
     <main>
 
-        <form id="formProduct"  class="form" #productForm="ngForm" (ngSubmit)="addProduct(productForm)">
-    <h2>Ajout Produit</h2>
+        <form id="formProduct"  class="form" #productForm="ngForm" (ngSubmit)="addOrEditProduct(productForm)">
+    <h2>{{productID ? 'Modifier produit' : 'Ajout Produit'}}</h2>
 
     <div>
         <label for="nom">Nom :</label>
@@ -24,15 +24,15 @@
         <input type="number" [(ngModel)]="product.price" name="price" id="prix" required>
     </div>
     <div>
-        <label for="descirption">descirption :</label>
-        <textarea rows="2" id="descirption" [(ngModel)]="product.description" name="decription" placeholder="Votre message" required></textarea>
+        <label for="description">description :</label>
+        <textarea rows="2" id="descirption" [(ngModel)]="product.description" name="description" placeholder="Votre message" required></textarea>
     </div>
     <div>
         <label for="imgURL">ImgURL :</label>
         <input type="text" id="imgURL" [(ngModel)]="product.imgURL" name="imgURL" placeholder="L'img de votre produit" required>
     </div>
 
-    <button type="submit">Ajouter</button>
+    <button type="submit">{{productID ? 'Modifier' : 'Ajouter'}}</button>
 </form>
 
 </main>

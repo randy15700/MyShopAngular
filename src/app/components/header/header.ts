@@ -1,4 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { CartService } from './../../services/cart-service';
+import { AuthService } from './../../services/auth-service';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 @Component({
@@ -6,20 +8,19 @@ import { Router, RouterLink } from '@angular/router';
   selector: 'app-header',
   styleUrl: './header.css',
   templateUrl: './header.html',
+  // changeDetection: ChangeDetectionStrategy.Default
 })
 export class Header {
 
   private router = inject(Router)
+  AuthService = inject(AuthService)
+  CartService = inject(CartService)
 
-  getConnectedUser(){
 
-  const user = JSON.parse(localStorage.getItem('connectedUser') || 'null');
-  return user
-}
+ 
   logout(){
-    console.log("here from logout");
     
-    localStorage.removeItem('connectedUser');
+    this.AuthService.logoutAuth();
     this.router.navigate(["/sign-in"]);
   }
 }

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output, output } from '@angular/core';
 
 @Component({
   imports: [],
@@ -7,5 +7,10 @@ import { Component, Input } from '@angular/core';
   templateUrl: './avis-card.html',
 })
 export class AvisCard {
-  @Input() obj :any
+  @Input() obj :any;
+  @Output() deleteReviewCard= new EventEmitter
+
+  deleteReview(id:any){
+    this.deleteReviewCard.emit(id);
+  }
 }

@@ -20,7 +20,7 @@
                     <li class="nav-item">
                         <a routerLink="/products">Produits</a>
                     </li>
-                    @if (!getConnectedUser) {
+                    @if (!AuthService.connectedUser()) {
                     <li class="nav-item">
                         <a routerLink="/sign-up">Inscription</a>
                     </li>
@@ -31,13 +31,18 @@
                     <li class="nav-item">
                         <a routerLink="/contact">Contact</a>
                     </li>
-                    @if (getConnectedUser()) {
-                    <li class="nav-item ">
-                        <span>Bonjour {{getConnectedUser().userName}}</span>
-                        <a routerLink="/cart">Panier</a>
+                    @if (AuthService.connectedUser()) {
+                    <li class="nav-item user-menu ">
+                        <span>Bonjour {{AuthService.connectedUser().userName}}</span>
+                        <div class="cart-icon">
+                            <a routerLink="/cart">Panier</a>
+                            <span class="cart-badge">{{CartService.cartcount()}}</span>
+                        </div>
+                        
                         <button (click)="logout()">Déconnexion</button>
                     </li>
                 }
+                    @if (AuthService.connectedUser()?.role === "admin") {
                     <li class="nav-item dropdown">
                         <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false">
@@ -48,7 +53,7 @@
                             <li><a class="dropdown-item" routerLink="/admin">Admin</a></li>
                         </ul>
                     </li>
-
+                }
                 </ul>
 
             </div>
